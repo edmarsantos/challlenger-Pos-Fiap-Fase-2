@@ -1,0 +1,70 @@
+# =========================
+# IDE: IntelliJ IDEA e VSCode
+# =========================
+.idea/
+.vscode
+*.iml
+*.iws
+out/
+
+# =========================
+# Build / Maven / Gradle
+# =========================
+/target/
+/build/
+/.gradle/
+/gradle-wrapper.jar
+.gradle/
+!gradle-wrapper.jar
+
+# =========================
+# Eclipse (caso alguém use)
+# =========================
+.project
+.classpath
+.settings/
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# Sistema Operacional
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Spring Boot
+# =========================
+/spring.log
+spring-boot-devtools.properties
+
+# =========================
+# Arquivos temporários
+# =========================
+*.tmp
+*.swp
+*.bak
+*.orig
+
+# =========================
+# Arquivos de teste e cobertura
+# =========================
+/coverage/
+/*.ec
+/*.em
+
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+override.tf
+override.tf.json
+.terraform.lock.hcl
+
+# Terraform - arquivos sensíveis
+infra/terraform.tfvars

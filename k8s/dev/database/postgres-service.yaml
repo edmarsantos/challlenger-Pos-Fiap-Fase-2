@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-service
+spec:
+  type: ClusterIP               # acesso interno apenas (ideal para DBs)
+  selector:
+    app: postgres               # conecta com o Deployment postgres (labels iguais)
+  ports:
+    - protocol: TCP
+      port: 5432                # porta exposta pelo service (para o app usar)
+      targetPort: 5432          # porta usada dentro do container

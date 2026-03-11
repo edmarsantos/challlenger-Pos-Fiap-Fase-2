@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: siaes-config-map
+data:
+  SPRING_APPLICATION_NAME: siaes
+
+  SPRING_DATASOURCE_URL: jdbc:postgresql://siaes-cluster-postgres.c4j6uyqmk4gw.us-east-1.rds.amazonaws.com:5432/siaes
+  SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+  SPRING_DATASOURCE_USERNAME: siaes_admin
+
+  SPRING_JPA_HIBERNATE_DDL_AUTO: update
+  SPRING_JPA_DATABASE_PLATFORM: org.hibernate.dialect.PostgreSQLDialect

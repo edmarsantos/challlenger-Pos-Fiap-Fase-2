@@ -1,0 +1,9 @@
+# Exemplo de arquivo terraform.tfvars
+# Copie este arquivo para terraform.tfvars e preencha os valores
+
+cluster_name = "siaes-cluster"
+
+# IMPORTANTE: Defina uma senha forte para o banco de dados
+# Você pode gerar uma senha segura com: openssl rand -base64 32
+# Senha deve ter no minimo 8 caracteres
+db_password = "SUA_SENHA_FORTE_AQUI"

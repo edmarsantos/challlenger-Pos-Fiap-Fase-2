@@ -1,0 +1,49 @@
+apiVersion: apps/v1                      # Versão da API usada para o recurso Deployment
+kind: Deployment                         # Tipo do recurso — define um Deployment (controla réplicas de pods)
+metadata:
+  name: siaes                            # Nome do Deployment (usado para identificar o recurso)
+  labels:
+    app: siaes                           # Rótulo para agrupar e identificar este deployment
+spec:
+  replicas: 1                            # Quantidade de réplicas (pods) que o deployment deve manter
+  selector:                              # Define como o Deployment encontra os Pods que ele gerencia
+    matchLabels:
+      app: siaes                         # Ele vai gerenciar os pods que tiverem o label "app: siaes"
+  template:                              # Template usado para criar os pods
+    metadata:
+      name: siaes                        # Nome do template (opcional, mas ajuda na identificação)
+      labels:
+        app: siaes                       # Label aplicado aos pods criados (deve combinar com o selector)
+    spec:
+      containers:                        # Lista de containers que o pod irá rodar
+        - name: siaes                    # Nome do container
+          image: 654744388487.dkr.ecr.us-east-1.amazonaws.com/siaes-image:placeholder      # Nome da imagem Docker a ser usada no container. Info do ECR AWS
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080        # Porta exposta dentro do container
+              protocol: TCP              # Protocolo usado
+          envFrom:
+            - configMapRef:              # Define que as variáveis de ambiente virão de um ConfigMap
+                name: siaes-config-map   # Nome do ConfigMap a ser usado (definido anteriormente)
+            - secretRef:
+                name: siaes-secret
+          resources: # Define os recursos de CPU e memória para o HPA funcionar
+            requests: # Valores mínimos garantidos para o container
+              cpu: 100m                  # 0.1 CPU (suficiente para o baseline)
+              memory: 1Gi                # 1Gi de memória mínima garantida
+            limits: # Limites máximos que o container pode usar
+              cpu: 500m                  # 0.5 CPU — limite máximo de uso
+              memory: 1.5Gi              # 1.5Gi de memória — limite máximo permitido
+          readinessProbe:                # Verifica se o pod está pronto para receber tráfego
+            httpGet:
+              path: /actuator/health    # Endpoint usado para checagem
+              port: 8080
+            initialDelaySeconds: 30     # Aguarda 10s após iniciar o container antes de começar a checagem
+            periodSeconds: 5            # Intervalo entre checagens
+          livenessProbe:                 # Verifica se o pod está vivo, reiniciando se travar
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            initialDelaySeconds: 60     # Aguarda 30s após iniciar o container antes de começar a checagem
+            periodSeconds: 10           # Intervalo entre checagens
+      restartPolicy: Always              # Política de reinício dos pods (Always = sempre reiniciar se cair)

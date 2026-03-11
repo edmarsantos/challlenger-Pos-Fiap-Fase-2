@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: siaes-service
+spec:
+  type: ClusterIP  # acesso apenas interno no cluster
+  selector:
+    app: siaes
+  ports:
+    - protocol: TCP
+      port: 80        # Porta interna do Service
+      targetPort: 8080 # Porta do container (Spring Boot)

@@ -1,0 +1,39 @@
+apiVersion: autoscaling/v2              # Versão da API usada — v2 permite métricas avançadas e múltiplas fontes
+kind: HorizontalPodAutoscaler           # Tipo do recurso — define um HPA (autoscaler horizontal)
+metadata:
+  name: siaes-hpa                       # Nome do HPA (usado para identificar este recurso no cluster)
+  labels:
+    app: siaes                          # Label associada ao app — útil para organização e filtragem
+spec:
+  scaleTargetRef: # Define o alvo que o HPA vai monitorar e escalar
+    apiVersion: apps/v1                 # Versão da API do recurso alvo (Deployment)
+    kind: Deployment                    # Tipo do recurso alvo (Deployment)
+    name: siaes                         # Nome do Deployment que será escalado
+  minReplicas: 1                        # Número mínimo de réplicas que o HPA deve manter
+  maxReplicas: 3                        # Número máximo de réplicas que o HPA pode criar automaticamente
+  metrics: # Lista de métricas usadas para decidir o escalonamento
+    - type: Resource                    # Tipo de métrica — "Resource" indica recurso do container (CPU, memória, etc.)
+      resource:
+        name: cpu                       # Métrica observada — uso de CPU
+        target:
+          type: Utilization             # Tipo de alvo — percentual de utilização
+          averageUtilization: 60        # Percentual médio de uso de CPU desejado (60%)
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: 70
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 30   # espera 30s antes de considerar subir novamente
+      policies:
+        - type: Percent
+          value: 100                     # pode dobrar o número de pods de uma vez
+          periodSeconds: 30
+    scaleDown:
+      stabilizationWindowSeconds: 30   # espera 30s antes de reduzir
+      policies:
+        - type: Percent
+          value: 50                      # reduz no máximo 50% das réplicas por vez
+          periodSeconds: 30
